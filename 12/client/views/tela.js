@@ -41,6 +41,7 @@ class Tela {
 	renderizar () {
 		document.getElementById("app").remove();
 		const app = new Div("app");
+		app.element.setAttribute("role", "main");
 		const titulo = new h4("Finanças Pessoais");
 		app.adicionarElementoFilho(titulo.element);
 		const form = this.criarForm();
@@ -60,10 +61,12 @@ class Tela {
 	criarForm () {
 		const form = new Div("form-lancamento");
 		this.mesSelect = new Select("mes");
+		this.mesSelect.element.setAttribute("aria-label", "Mês");
 		for (const mes of this.ano.meses) {
 			this.mesSelect.addOption(mes.nome);
 		}
 		this.tipoSelect = new Select("tipo");
+		this.tipoSelect.element.setAttribute("aria-label", "Tipo");
 		this.tipoSelect.addOption("receita");
 		this.tipoSelect.addOption("despesa");
 		this.categoriaInputText = new Input("categoria", "text", "Categoria");
