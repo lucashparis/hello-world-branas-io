@@ -1,3 +1,5 @@
+const Lancamento = require("./Lancamento");
+
 class LancamentoController {
 
 	constructor (httpServer, lancamentoData) {
@@ -7,8 +9,9 @@ class LancamentoController {
 		});
 
 		httpServer.register("post", "/api/lancamentos", async function  (params, body) {
-			const lancamento = body;
-			await lancamentoData.saveLancamento(lancamento);
+			const lancamento = new Lancamento(undefined, body.mes, body.categoria, body.tipo, body.valor);
+			const idLancamento = await lancamentoData.saveLancamento(lancamento);
+			return { idLancamento };
 		});
 
 		httpServer.register("delete", "/api/lancamentos/:idLancamento", async function  (params, body) {

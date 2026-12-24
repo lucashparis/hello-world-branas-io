@@ -4,7 +4,7 @@ class Lancamento {
 		if (tipo !== "receita" && tipo !== "despesa") {
 			throw new Error("Lançamento Inválido: Tipo deve ser receita ou despesa");
 		}
-		if (valor <= 0) {
+		if (!(valor > 0)) {
 			throw new Error("Lançamento Inválido: Valor deve ser maior que zero");
 		}
 		if (categoria === "") {
