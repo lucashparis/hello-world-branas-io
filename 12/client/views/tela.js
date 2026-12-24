@@ -18,14 +18,15 @@ class Tela {
 		return new Intl.NumberFormat("pt-br", { currency: "BRL", style: "currency" }).format(valor);
 	}
 
-	adicionarLancamento () {
+	async adicionarLancamento () {
 		const mes = this.mesSelect.getValue();
 		const categoria = this.categoriaInputText.getValue();
 		const tipo = this.tipoSelect.getValue();
 		const valor = this.valorInputNumber.getValue();
-		this.ano.adicionarLancamento(mes, new Lancamento(categoria, tipo, valor));
-		const lancamento = { mes, categoria: categoria, tipo: tipo, valor: valor};
-		this.lancamentoService.saveLancamento(lancamento);
+		const lancamento = new Lancamento(categoria, tipo, valor);
+		const { idLancamento } = await this.lancamentoService.saveLancamento({ mes, categoria, tipo, valor });
+		lancamento.idLancamento = idLancamento;
+		this.ano.adicionarLancamento(mes, lancamento);
 		this.ano.calcularSaldo();
 		this.renderizar();
 	}

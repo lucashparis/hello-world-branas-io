@@ -6,11 +6,13 @@ class FetchHttpClient {
 	}
 
 	async post (url, data) {
-		await fetch(url, { 
+		const response = await fetch(url, { 
 			method: "post", 
 			headers: { "content-type": "application/json" }, 
 			body: JSON.stringify(data)
 		});
+		if (!response.ok) throw new Error((await response.json()).message);
+		return response.json();
 	}
 
 	async delete (url) {

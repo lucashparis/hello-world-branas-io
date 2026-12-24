@@ -16,7 +16,8 @@ class LancamentoData {
 	}
 
 	async saveLancamento (lancamento) {
-		await this.connection.query("insert into financas_pessoais.lancamento (mes, categoria, tipo, valor) values ($1, $2, $3, $4)", [lancamento.mes, lancamento.categoria, lancamento.tipo, lancamento.valor]);
+		const [saved] = await this.connection.query("insert into financas_pessoais.lancamento (mes, categoria, tipo, valor) values ($1, $2, $3, $4) returning id_lancamento", [lancamento.mes, lancamento.categoria, lancamento.tipo, lancamento.valor]);
+		return saved.id_lancamento;
 	}
 
 	async deleteLancamento (idLancamento) {
